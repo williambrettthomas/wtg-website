@@ -123,7 +123,9 @@
   /* About */
   .about .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
   .about .portrait { position: relative; }
-  .about .portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .about .slides { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #dfe6ee; }
+  .about .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+  .about .slides img.on { opacity: 1; }
   .about .portrait::after { content: ""; position: absolute; left: 24px; right: -24px; bottom: -24px; top: 24px; border: 2px solid var(--blue); z-index: -1; }
   .about h2 { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 8px; }
   .about .role { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
@@ -343,7 +345,16 @@
 <section class="about" id="about">
   <div class="wrap">
     <div class="portrait reveal">
-      <img src="william-thomas.jpg" alt="William Thomas, P.Eng." loading="lazy" width="960" height="1200">
+      <div class="slides">
+        <img class="on" src="william-1.jpg" alt="William Thomas, P.Eng." width="960" height="1200">
+        <img src="william-2.jpg" alt="William Thomas skiing" loading="lazy" width="960" height="1200">
+        <img src="william-3.jpg" alt="William Thomas on a road ride in the mountains" loading="lazy" width="960" height="1200">
+        <img src="william-4.jpg" alt="William Thomas travelling" loading="lazy" width="960" height="1200">
+        <img src="william-5.jpg" alt="William Thomas on a city street" loading="lazy" width="960" height="1200">
+        <img src="william-6.jpg" alt="William Thomas at a group bike ride" loading="lazy" width="960" height="1200">
+        <img src="william-7.jpg" alt="William Thomas with a dog" loading="lazy" width="960" height="1200">
+        <img src="william-8.jpg" alt="William Thomas on a fairground ride" loading="lazy" width="960" height="1200">
+      </div>
     </div>
     <div class="reveal">
       <p class="eyebrow">About</p>
@@ -411,6 +422,18 @@
     } else {
       els.forEach(function (el) { el.classList.add('in'); });
     }
+    var slides = document.querySelectorAll('.about .slides img');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (slides.length > 1 && !calm) {
+      var cur = 0;
+      setInterval(function () {
+        if (document.hidden) return;
+        slides[cur].classList.remove('on');
+        cur = (cur + 1) % slides.length;
+        slides[cur].classList.add('on');
+      }, 5000);
+    }
+
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
 </script>
