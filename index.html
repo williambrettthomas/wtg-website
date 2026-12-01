@@ -91,7 +91,10 @@
   .specialties { padding-top: 0; }
   .spec { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
   .spec + .spec { margin-top: 0; }
-  .spec .photo { background-size: cover; background-position: center; min-height: 420px; }
+  .spec .photo { background-size: cover; background-position: center; min-height: 420px; position: relative; overflow: hidden; }
+  .spec .photo .layer { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.8s ease; }
+  .spec .photo .layer.on { opacity: 1; animation: drift 11s linear forwards; }
+  @keyframes drift { from { transform: scale(1.0); } to { transform: scale(1.09); } }
   .spec .text { display: flex; flex-direction: column; justify-content: center; padding: 72px clamp(28px, 6vw, 96px); background: var(--paper-alt); }
   .spec:nth-child(even) .photo { order: 2; }
   .spec .num { font-family: var(--slab); color: var(--orange); font-size: 15px; letter-spacing: .14em; margin-bottom: 14px; }
@@ -243,7 +246,7 @@
 
 <section class="specialties" id="specialties" aria-label="Specialties">
   <article class="spec">
-    <div class="photo" role="img" aria-label="Close-up of an engine and generator set" style="background-image:url('https://images.unsplash.com/photo-1637296001293-43ec1ac4e5ed?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="photo" role="img" aria-label="Generators, switchgear and power systems" data-slides="u:1705129472480-2145aecb9aaa u:1685720543547-cc4873188c75 u:1669300741021-bc29d2a63798 u:1649262756591-9243702d33d1 u:1761141535640-c78744c4f369 u:1580106815433-a5b1d1d53d85 u:1644567103258-6da3857faab4" style="background-image:url('https://images.unsplash.com/photo-1637296001293-43ec1ac4e5ed?auto=format&fit=crop&w=1600&q=80')"></div>
     <div class="text reveal">
       <div class="num">01</div>
       <h3>Generators and fuel systems</h3>
@@ -252,7 +255,7 @@
     </div>
   </article>
   <article class="spec">
-    <div class="photo" role="img" aria-label="Pumps and piping in a central heating plant" style="background-image:url('https://images.pexels.com/photos/17728782/pexels-photo-17728782.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+    <div class="photo" role="img" aria-label="Pumps, piping and boilers in modern heating plants" data-slides="u:1664087783968-0cd7deee8390 p:31257317 p:11142768 p:19841125 p:10290624 p:7937300 p:7937299" style="background-image:url('https://images.pexels.com/photos/17728782/pexels-photo-17728782.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
     <div class="text reveal">
       <div class="num">02</div>
       <h3>Boilers and central plants</h3>
@@ -261,7 +264,7 @@
     </div>
   </article>
   <article class="spec">
-    <div class="photo" role="img" aria-label="Living room opening onto an indoor pool" style="background-image:url('https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="photo" role="img" aria-label="High-end custom homes, inside and out" data-slides="u:1757359056339-22968344cce6 u:1761679296910-0a0078baa1ea u:1706808849780-7a04fbac83ef u:1706164971309-fb4785fe6ceb u:1613545325268-9265e1609167 u:1591474200742-8e512e6f98f8 u:1706164971302-e30c0640cc3b" style="background-image:url('https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1600&q=80')"></div>
     <div class="text reveal">
       <div class="num">03</div>
       <h3>High-end custom homes</h3>
@@ -270,7 +273,7 @@
     </div>
   </article>
   <article class="spec">
-    <div class="photo" role="img" aria-label="Hotel spa steam room lit by candlelight" style="background-image:url('https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="photo" role="img" aria-label="Hotel lobbies, spas, private clubs and boutique retail" data-slides="u:1761501989065-7c98a5d1f773 u:1680609989998-6183fcea718b u:1580418835996-7783da1c3c6c u:1590381105924-c72589b9ef3f u:1603077864615-538e955d1ad1 u:1644562278850-0181eb7f587a u:1720540244592-b4124532b318" style="background-image:url('https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1600&q=80')"></div>
     <div class="text reveal">
       <div class="num">04</div>
       <h3>Hotel, spa and retail</h3>
@@ -432,6 +435,47 @@
         cur = (cur + 1) % slides.length;
         slides[cur].classList.add('on');
       }, 5000);
+    }
+
+    // Specialty panels: slow crossfade with a gentle zoom, staggered, loaded only when near the screen
+    function slideUrl(s) {
+      return s.indexOf('p:') === 0
+        ? 'https://images.pexels.com/photos/' + s.slice(2) + '/pexels-photo-' + s.slice(2) + '.jpeg?auto=compress&cs=tinysrgb&w=1600'
+        : 'https://images.unsplash.com/photo-' + s.slice(2) + '?auto=format&fit=crop&w=1600&q=80';
+    }
+    var panels = document.querySelectorAll('.spec .photo[data-slides]');
+    if (!calm && 'IntersectionObserver' in window) {
+      var pio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          pio.unobserve(e.target);
+          startPanel(e.target, Array.prototype.indexOf.call(panels, e.target));
+        });
+      }, { rootMargin: '300px 0px' });
+      panels.forEach(function (p) { pio.observe(p); });
+    }
+    function startPanel(box, n) {
+      var first = (box.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1];
+      var urls = [first].concat(box.getAttribute('data-slides').split(' ').map(slideUrl));
+      var layers = urls.map(function () { var d = document.createElement('div'); d.className = 'layer'; box.appendChild(d); return d; });
+      layers[0].style.backgroundImage = 'url("' + urls[0] + '")';
+      layers[0].classList.add('on');
+      var cur = 0, z = 1;
+      function next() {
+        if (document.hidden) { setTimeout(next, 2000); return; }
+        var k = (cur + 1) % urls.length;
+        var img = new Image();
+        img.onload = img.onerror = function () {
+          layers[k].style.backgroundImage = 'url("' + urls[k] + '")';
+          layers[k].style.zIndex = ++z;
+          layers[k].classList.remove('on'); void layers[k].offsetWidth; layers[k].classList.add('on');
+          var old = layers[cur]; cur = k;
+          setTimeout(function () { if (old !== layers[cur]) old.classList.remove('on'); }, 1900);
+          setTimeout(next, 7000);
+        };
+        img.src = urls[k];
+      }
+      setTimeout(next, 7000 + n * 1700);
     }
 
     document.getElementById('yr').textContent = new Date().getFullYear();
