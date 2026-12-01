@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Thomas Group | Mechanical and Electrical Engineers</title>
+<meta name="description" content="Wild Thomas Group Inc. (WTG) is an Ontario mechanical, electrical and plumbing engineering firm. Generators and fuel systems, boilers, high-end custom homes, hotels, spas and retail.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1390F6;
+    --blue-deep: #0B6FC4;
+    --orange: #FB4D08;
+    --yellow: #FBA50A;
+    --ink: #12181F;
+    --ink-soft: #3D4752;
+    --muted: #6B7682;
+    --line: #E3E7EB;
+    --paper: #FFFFFF;
+    --paper-alt: #F4F6F8;
+    --night: #0E141B;
+    --slab: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+    --sans: "Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
+    --max: 1180px;
+    --img: url("https://images.unsplash.com/");
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--slab); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin: 0 0 18px; }
+  .bars { display: flex; gap: 6px; margin: 0 0 22px; }
+  .bars i { display: block; width: 38px; height: 5px; }
+  .bars i:nth-child(1) { background: var(--blue); }
+  .bars i:nth-child(2) { background: var(--orange); }
+  .bars i:nth-child(3) { background: var(--yellow); }
+
+  /* Header */
+  header.site { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  header.site .logo img { height: 46px; width: auto; }
+  header.site .logo .dark { display: none; }
+  header.site.solid { background: rgba(255,255,255,.97); box-shadow: 0 1px 0 var(--line); }
+  header.site.solid .logo .light { display: none; }
+  header.site.solid .logo .dark { display: block; }
+  nav.main { display: flex; align-items: center; gap: 34px; }
+  nav.main a { text-decoration: none; color: #fff; font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+  header.site.solid nav.main a { color: var(--ink); }
+  nav.main a:hover { color: var(--yellow); }
+  header.site.solid nav.main a:hover { color: var(--blue); }
+  nav.main a.cta { border: 1.5px solid currentColor; padding: 9px 18px; }
+  .menu-btn { display: none; background: none; border: 0; color: #fff; font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .08em; cursor: pointer; padding: 8px 0; }
+  header.site.solid .menu-btn { color: var(--ink); }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fff;
+    background: var(--night) url("https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&fit=crop&w=2200&q=80") center/cover no-repeat; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,12,18,.55) 0%, rgba(8,12,18,.15) 35%, rgba(8,12,18,.78) 100%); }
+  .hero .wrap { position: relative; padding-bottom: 96px; padding-top: 140px; width: 100%; }
+  .hero h1 { font-size: clamp(40px, 6vw, 76px); max-width: 15ch; }
+  .hero p.lede { font-size: clamp(18px, 1.6vw, 21px); max-width: 46ch; margin: 26px 0 36px; color: rgba(255,255,255,.88); }
+  .hero .eyebrow { color: var(--yellow); }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; padding: 15px 26px; transition: background .2s, color .2s, border-color .2s; }
+  .btn.primary { background: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-deep); }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--ink); }
+
+  /* Stats */
+  .stats { background: var(--night); color: #fff; }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 34px 26px; border-left: 1px solid rgba(255,255,255,.1); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-family: var(--slab); font-weight: 500; font-size: 34px; line-height: 1.1; color: #fff; }
+  .stat span { font-size: 15px; color: rgba(255,255,255,.65); }
+
+  /* Intro */
+  section { padding: 120px 0; }
+  .intro .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .intro h2 { font-size: clamp(32px, 3.6vw, 46px); }
+  .intro p { font-size: 20px; color: var(--ink-soft); margin: 0 0 20px; }
+
+  /* Specialties */
+  .specialties { padding-top: 0; }
+  .spec { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+  .spec + .spec { margin-top: 0; }
+  .spec .photo { background-size: cover; background-position: center; min-height: 420px; }
+  .spec .text { display: flex; flex-direction: column; justify-content: center; padding: 72px clamp(28px, 6vw, 96px); background: var(--paper-alt); }
+  .spec:nth-child(even) .photo { order: 2; }
+  .spec .num { font-family: var(--slab); color: var(--orange); font-size: 15px; letter-spacing: .14em; margin-bottom: 14px; }
+  .spec h3 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 18px; }
+  .spec p { color: var(--ink-soft); margin: 0 0 18px; max-width: 48ch; }
+  .spec ul { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec li { font-size: 14px; font-weight: 500; padding: 6px 12px; background: #fff; border: 1px solid var(--line); color: var(--ink-soft); }
+
+  /* Full MEP */
+  .mep { background: var(--paper); }
+  .mep .head { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; margin-bottom: 64px; }
+  .mep h2 { font-size: clamp(32px, 3.6vw, 46px); }
+  .mep .head p { font-size: 20px; color: var(--ink-soft); margin: 0; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .cell { padding: 34px 30px 38px 0; border-bottom: 1px solid var(--line); }
+  .cell:not(:nth-child(3n+1)) { padding-left: 30px; border-left: 1px solid var(--line); }
+  .cell h3 { font-size: 22px; margin-bottom: 10px; }
+  .cell h3::before { content: "+"; color: var(--blue); margin-right: 8px; }
+  .cell p { margin: 0; font-size: 16px; color: var(--muted); }
+
+  /* Work */
+  .work { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+  .work h2 { font-size: clamp(32px, 3.6vw, 46px); max-width: 20ch; margin-bottom: 56px; }
+  .work .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .work h3 { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .work ul { list-style: none; padding: 0; margin: 0; }
+  .work li { padding: 7px 0; color: rgba(255,255,255,.85); font-size: 17px; }
+
+  /* About */
+  .about .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .about .portrait { position: relative; }
+  .about .portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .about .portrait::after { content: ""; position: absolute; left: 24px; right: -24px; bottom: -24px; top: 24px; border: 2px solid var(--blue); z-index: -1; }
+  .about h2 { font-size: clamp(32px, 3.6vw, 46px); margin-bottom: 8px; }
+  .about .role { color: var(--muted); font-size: 17px; margin: 0 0 28px; }
+  .about p { color: var(--ink-soft); margin: 0 0 18px; }
+  .about blockquote { margin: 30px 0 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--orange); font-family: var(--slab); font-size: 22px; line-height: 1.4; color: var(--ink); }
+
+  /* Contact */
+  .contact { position: relative; color: #fff; padding: 140px 0;
+    background: var(--night) url("https://images.unsplash.com/photo-1523180941721-26088f9f27d6?auto=format&fit=crop&w=2200&q=80") center/cover no-repeat; }
+  .contact::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,12,18,.88) 0%, rgba(8,12,18,.6) 60%, rgba(8,12,18,.35) 100%); }
+  .contact .wrap { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 60px; align-items: end; }
+  .contact h2 { font-size: clamp(36px, 4.4vw, 58px); max-width: 14ch; }
+  .contact p.lede { font-size: 20px; color: rgba(255,255,255,.85); max-width: 40ch; margin: 22px 0 34px; }
+  .contact .eyebrow { color: var(--yellow); }
+  .contact dl { margin: 0; display: grid; gap: 22px; }
+  .contact dt { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 4px; }
+  .contact dd { margin: 0; font-size: 19px; }
+  .contact dd a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
+  .contact dd a:hover { border-color: var(--yellow); }
+
+  footer.site { background: #fff; padding: 44px 0; font-size: 14px; color: var(--muted); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  footer.site img { height: 34px; width: auto; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    section { padding: 84px 0; }
+    .intro .wrap, .mep .head, .about .wrap, .contact .wrap { grid-template-columns: 1fr; gap: 36px; }
+    .spec { grid-template-columns: 1fr; min-height: 0; }
+    .spec:nth-child(even) .photo { order: 0; }
+    .spec .photo { min-height: 300px; }
+    .spec .text { padding: 48px 28px 56px; }
+    .grid3 { grid-template-columns: 1fr 1fr; }
+    .cell, .cell:not(:nth-child(3n+1)) { padding: 28px 20px 30px 0; border-left: 0; }
+    .cell:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }
+    .work .cols { grid-template-columns: 1fr; gap: 36px; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .stat, .stat:first-child { padding: 26px 0; border-left: 0; }
+    .about .portrait { max-width: 420px; }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    header.site .wrap { height: 70px; }
+    header.site .logo img { height: 36px; }
+    .menu-btn { display: block; }
+    nav.main { display: none; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: #fff; padding: 8px 20px 20px; box-shadow: 0 10px 20px rgba(0,0,0,.08); }
+    nav.main.open { display: flex; }
+    nav.main a, header.site.solid nav.main a { color: var(--ink); padding: 14px 0; width: 100%; border-bottom: 1px solid var(--line); }
+    nav.main a.cta { border: 0; border-bottom: 1px solid var(--line); padding: 14px 0; color: var(--blue); }
+    .hero .wrap { padding-bottom: 64px; }
+    .grid3 { grid-template-columns: 1fr; }
+    .cell, .cell:nth-child(even), .cell:not(:nth-child(3n+1)) { padding: 24px 0; border-left: 0; }
+    .about .portrait::after { right: -12px; bottom: -12px; left: 12px; top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Wild Thomas Group home">
+      <img class="light" src="wtg-logo-white.png" alt="WTG">
+      <img class="dark" src="wtg-logo.png" alt="WTG">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="main" id="nav">
+      <a href="#specialties">What we do</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Introduction">
+  <div class="wrap">
+    <p class="eyebrow">Mechanical + Electrical Engineers</p>
+    <h1>Building systems that perform and stay out of sight.</h1>
+    <p class="lede">Wild Thomas Group designs the heating, cooling, plumbing, power and backup systems behind fine homes, hotels, spas, shops and the buildings that can't go dark.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Start a project</a>
+      <a class="btn ghost" href="#specialties">What we do</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>23+</b><span>years in mechanical and electrical design</span></div>
+    <div class="stat"><b>P.Eng.</b><span>principal on every project</span></div>
+    <div class="stat"><b>Full MEP</b><span>mechanical, electrical, plumbing and fire</span></div>
+    <div class="stat"><b>Ontario</b><span>Toronto, the GTA and beyond</span></div>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="bars"><i></i><i></i><i></i></div>
+      <h2>Every system, one engineer who knows the whole building.</h2>
+    </div>
+    <div class="reveal">
+      <p>We design all of it: HVAC, plumbing, fire protection, fuel, power, lighting and fire alarm.  One firm, one set of coordinated drawings and one person accountable from the first site visit to final sign-off.</p>
+      <p>Where we really earn our keep is on the projects that need more care than most: standby power, boiler plants and the high-end residential and hospitality work where the systems have to be flawless and invisible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="specialties" id="specialties" aria-label="Specialties">
+  <article class="spec">
+    <div class="photo" role="img" aria-label="Close-up of an engine and generator set" style="background-image:url('https://images.unsplash.com/photo-1637296001293-43ec1ac4e5ed?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="text reveal">
+      <div class="num">01</div>
+      <h3>Generators and fuel systems</h3>
+      <p>Standby, emergency and life-safety power, from the generator and transfer switches to the diesel tanks, day tanks, fill and vent piping that keep it running.  Replacements, upgrades and new installations for hospitals, data centres, apartment towers, municipal sites and head offices.</p>
+      <ul><li>Standby and life-safety power</li><li>Diesel fuel systems</li><li>TSSA submissions</li><li>ESA plans review</li></ul>
+    </div>
+  </article>
+  <article class="spec">
+    <div class="photo" role="img" aria-label="Pumps and piping in a central heating plant" style="background-image:url('https://images.pexels.com/photos/17728782/pexels-photo-17728782.jpeg?auto=compress&cs=tinysrgb&w=1600')"></div>
+    <div class="text reveal">
+      <div class="num">02</div>
+      <h3>Boilers and central plants</h3>
+      <p>Boiler replacements and new heating plants, hydronic distribution, domestic hot water and the controls that tie it all together.  We design for efficiency and for the people who have to operate and maintain the plant for decades.</p>
+      <ul><li>Boiler replacements</li><li>Hydronic heating</li><li>Domestic hot water</li><li>Controls and BAS</li></ul>
+    </div>
+  </article>
+  <article class="spec">
+    <div class="photo" role="img" aria-label="Living room opening onto an indoor pool" style="background-image:url('https://images.unsplash.com/photo-1529290130-4ca3753253ae?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="text reveal">
+      <div class="num">03</div>
+      <h3>High-end custom homes</h3>
+      <p>Quiet comfort, clean ceilings and nothing out of place.  We work hand in hand with the architect, interior designer and builder so the mechanical and electrical design fits the house, rather than the other way around.</p>
+      <ul><li>Heating and cooling</li><li>Ventilation</li><li>Plumbing</li><li>Power and lighting</li><li>Standby power</li></ul>
+    </div>
+  </article>
+  <article class="spec">
+    <div class="photo" role="img" aria-label="Hotel spa steam room lit by candlelight" style="background-image:url('https://images.unsplash.com/photo-1761470575018-135c213340eb?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="text reveal">
+      <div class="num">04</div>
+      <h3>Hotel, spa and retail</h3>
+      <p>Boutique hotels, spas, private clubs, restaurants and high-end retail.  Spaces where guests should feel the comfort and never see the engineering behind it.  Base building, renovation and fit-up.</p>
+      <ul><li>Hotels and resorts</li><li>Spas and clubs</li><li>Restaurants</li><li>Boutique retail</li></ul>
+    </div>
+  </article>
+</section>
+
+<section class="mep" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <p class="eyebrow">Full MEP</p>
+        <h2>Everything a building needs, designed by an engineer.</h2>
+      </div>
+      <p>Specialties aside, we provide complete mechanical, electrical and plumbing engineering for commercial, residential, hospitality, institutional and light industrial buildings.</p>
+    </div>
+    <div class="grid3 reveal">
+      <div class="cell"><h3>HVAC</h3><p>Heating, cooling, ventilation, hydronics and building controls.</p></div>
+      <div class="cell"><h3>Plumbing</h3><p>Domestic water, sanitary, storm and water heating.</p></div>
+      <div class="cell"><h3>Fire protection</h3><p>Sprinklers, standpipes and fire alarm.</p></div>
+      <div class="cell"><h3>Power</h3><p>Services and distribution up to 2000A/600V, backup and life-safety power.</p></div>
+      <div class="cell"><h3>Lighting</h3><p>Interior, exterior and emergency lighting.</p></div>
+      <div class="cell"><h3>Fuels</h3><p>Natural gas, propane and diesel, with chimneys and venting.</p></div>
+      <div class="cell"><h3>Design and permits</h3><p>From drawings for approvals to full construction documents.</p></div>
+      <div class="cell"><h3>Tender and construction</h3><p>Tendering, contract administration, site review and sign-off.</p></div>
+      <div class="cell"><h3>Building assessments</h3><p>Condition assessments, energy audits and feasibility studies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--yellow)">Selected work</p>
+    <h2 class="reveal">Trusted by owners who can't afford to get it wrong.</h2>
+    <div class="cols reveal">
+      <div>
+        <h3>Hospitality and wellness</h3>
+        <ul>
+          <li>Marriott Rosseau Spa</li>
+          <li>Craigleith Private Ski Club</li>
+          <li>The Boulevard Club</li>
+          <li>Bay Street Health Club</li>
+          <li>Sheraton Centre Toronto</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Generators and fuel</h3>
+        <ul>
+          <li>Markham Stouffville Hospital</li>
+          <li>Manulife Financial head office</li>
+          <li>Intria data centre</li>
+          <li>Bell Canada, various sites</li>
+          <li>Capreit, various residential sites</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Commercial and retail</h3>
+        <ul>
+          <li>BrokerLink, 30+ offices across Ontario</li>
+          <li>Hullmark head office, 474 Wellington</li>
+          <li>12 Ossington, office and retail</li>
+          <li>Gordon Food Service</li>
+          <li>Guelph Humane Society</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="portrait reveal">
+      <img src="william-thomas.jpg" alt="William Thomas, P.Eng." loading="lazy" width="960" height="1200">
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2>William Thomas, P.Eng.</h2>
+      <p class="role">Principal and Senior Engineer, Mechanical and Electrical</p>
+      <p>William is a licensed mechanical and electrical engineer with more than 23 years in design, condition assessment, specification, tendering and contract administration.  A Queen's University engineering graduate, he spent his early career with mid- to large-sized consulting firms before founding Wild Thomas Group in 2015.</p>
+      <p>Running his own firm keeps him close to the work he loves.  He is personally involved in every project, from the first site walk to final sign-off.</p>
+      <blockquote>When the design is done by engineers, the attention to detail is much greater, and so are the results.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Have a project in mind?</h2>
+      <p class="lede">Tell us what you're building.  You'll be talking to the engineer who designs it.</p>
+      <a class="btn primary" href="mailto:william@wtgengineers.com?subject=New%20project%20enquiry">Email William</a>
+    </div>
+    <dl class="reveal">
+      <div><dt>Email</dt><dd><a href="mailto:william@wtgengineers.com">william@wtgengineers.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+14165706043">(416) 570-6043</a></dd></div>
+      <div><dt>Office</dt><dd>355255 The Blue Mountains Euphrasia Townline<br>Clarksburg, ON  N0H 1J0</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <img src="wtg-logo.png" alt="WTG">
+    <span>Wild Thomas Group Inc.  &middot;  Holder of a Certificate of Authorization, Professional Engineers Ontario</span>
+    <span>&copy; <span id="yr">2026</span> Wild Thomas Group Inc.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var header = document.querySelector('header.site');
+    var hero = document.querySelector('.hero');
+    function onScroll() {
+      var limit = hero ? hero.offsetHeight - 90 : 10;
+      header.classList.toggle('solid', window.scrollY > limit);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var btn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('nav');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      if (open) header.classList.add('solid'); else onScroll();
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); onScroll(); });
+    });
+
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
