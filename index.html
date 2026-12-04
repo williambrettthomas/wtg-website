@@ -483,9 +483,9 @@
   })();
 </script>
 <script>
-/* Monthly logo rotation: Dec 2026 = 1, then 2, 4, 11, repeating on the 1st of each month. */
+/* Monthly logo rotation: Dec 2026 = 1, then 2, 4, 11, 9 (neon), repeating on the 1st of each month. */
 (function () {
-  var order = ['1', '2', '4', '11'];
+  var order = ['1', '2', '4', '11', '9'];
   var d = new Date();
   var i = ((d.getFullYear() - 2026) * 12 + d.getMonth() - 11) % order.length;
   if (i < 0) i += order.length;
