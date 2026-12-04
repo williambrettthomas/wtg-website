@@ -6,6 +6,7 @@
 <title>Wild Thomas Group | Mechanical and Electrical Engineers</title>
 <meta name="description" content="Wild Thomas Group Inc. (WTG) is an Ontario mechanical, electrical and plumbing engineering firm. Generators and fuel systems, boilers, high-end custom homes, hotels, spas and retail.">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -196,8 +197,8 @@
 <header class="site" id="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Wild Thomas Group home">
-      <img class="light" src="wtg-logo-white.png" alt="WTG">
-      <img class="dark" src="wtg-logo.png" alt="WTG">
+      <img class="light wtg-rot" data-v="dark" src="logos/wtg-logo-1-dark.png" alt="WTG">
+      <img class="dark wtg-rot" data-v="colour" src="logos/wtg-logo-1-colour.png" alt="WTG">
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
     <nav class="main" id="nav">
@@ -388,7 +389,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <img src="wtg-logo.png" alt="WTG">
+    <img class="wtg-rot" data-v="colour" src="logos/wtg-logo-1-colour.png" alt="WTG">
     <span>Wild Thomas Group Inc.  &middot;  Holder of a Certificate of Authorization, Professional Engineers Ontario</span>
     <span>&copy; <span id="yr">2026</span> Wild Thomas Group Inc.</span>
   </div>
@@ -480,6 +481,19 @@
 
     document.getElementById('yr').textContent = new Date().getFullYear();
   })();
+</script>
+<script>
+/* Monthly logo rotation: Dec 2026 = 1, then 2, 4, 11, repeating on the 1st of each month. */
+(function () {
+  var order = ['1', '2', '4', '11'];
+  var d = new Date();
+  var i = ((d.getFullYear() - 2026) * 12 + d.getMonth() - 11) % order.length;
+  if (i < 0) i += order.length;
+  var k = order[i];
+  document.querySelectorAll('img.wtg-rot').forEach(function (img) {
+    img.src = 'logos/wtg-logo-' + k + '-' + img.getAttribute('data-v') + '.png';
+  });
+})();
 </script>
 </body>
 </html>
