@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WTG Software for Consultants | Wild Thomas Group</title>
+<meta name="description" content="A designer and office admin in one, for small engineering, architecture and interior design firms. It prepares the design work, runs the office side and learns the way your firm works. No AI experience needed.">
+<meta name="author" content="William Thomas">
+<!-- Draft: search engines are told to skip this page. Take the next line out when the page is announced. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1390F6; --blue-deep: #0B6FC4; --orange: #FB4D08; --yellow: #FBA50A;
+    --ink: #12181F; --ink-soft: #3D4752; --muted: #5F6A75; --line: #E3E7EB;
+    --paper: #FFFFFF; --paper-alt: #F4F6F8; --night: #0E141B;
+    --slab: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+    --sans: "Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--slab); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+  h2 { font-size: clamp(32px, 3.6vw, 46px); }
+  p { margin: 0; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 110px 0; }
+  .lead { font-size: 20px; color: var(--ink-soft); max-width: 62ch; margin-top: 20px; }
+
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  header.site .logo img { height: 46px; width: auto; }
+  nav.main { display: flex; align-items: center; gap: 34px; }
+  nav.main a { text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+  nav.main a:hover { color: var(--blue-deep); }
+  nav.main a.cta { border: 1.5px solid currentColor; padding: 9px 18px; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .08em; cursor: pointer; padding: 12px 0; }
+
+  .hero { background: var(--night); color: #fff; padding: 96px 0 104px; }
+  .hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 72px; align-items: center; }
+  .hero h1 { font-size: clamp(38px, 5vw, 64px); max-width: 14ch; }
+  .hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: rgba(255,255,255,.86); max-width: 46ch; margin: 24px 0 14px; }
+  .hero .who { color: var(--yellow); font-weight: 600; margin-bottom: 34px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; }
+  .btn.primary { background: var(--blue-deep); color: #fff; }
+  .btn.primary:hover { background: #095CA3; }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--ink); }
+  .status { margin-top: 24px; font-size: 16px; color: rgba(255,255,255,.72); }
+
+  .page { background: #fff; color: var(--ink); padding: 26px 26px 10px; }
+  .page .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-bottom: 14px; border-bottom: 3px solid var(--blue); }
+  .page .top b { font-family: var(--slab); font-weight: 500; font-size: 21px; }
+  .page .top span, .sheet .top span { font-size: 14px; color: var(--muted); }
+  .page ul { list-style: none; margin: 0; padding: 0; }
+  .page li { padding: 14px 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+  .page li:last-child { border-bottom: 0; }
+  .page li b { display: block; font-weight: 600; }
+  .page li span { font-size: 16px; color: var(--ink-soft); }
+
+  .why .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; }
+  .why p { font-size: 20px; color: var(--ink-soft); margin-bottom: 20px; }
+
+  .kinds { background: var(--paper-alt); }
+  .kinds table { width: 100%; border-collapse: collapse; margin-top: 44px; }
+  .kinds th, .kinds td { text-align: left; vertical-align: top; padding: 22px 24px 22px 0; border-top: 1px solid #D3D9DF; }
+  .kinds thead th { border-top: 0; padding-top: 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+  .kinds tbody th { font-family: var(--slab); font-weight: 500; font-size: 21px; line-height: 1.3; width: 30%; }
+  .kinds td { color: var(--ink-soft); }
+
+  .steps { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .steps ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 30px 62px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 38px; height: 38px; background: var(--blue-deep); color: #fff; font-family: var(--slab); display: grid; place-items: center; }
+  .steps li h3 { font-size: 22px; margin-bottom: 6px; }
+  .steps li p { color: var(--ink-soft); }
+  .talk { background: var(--paper-alt); padding: 28px; margin-top: 36px; }
+  .talk p { margin-bottom: 14px; }
+  .talk p:last-child { margin-bottom: 0; }
+  .talk .cap { font-size: 14px; color: var(--muted); }
+
+  .does { background: var(--paper); padding-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 44px; margin-top: 56px; }
+  .grid h3 { font-size: 23px; padding-top: 18px; border-top: 3px solid var(--blue); }
+  .grid > div:nth-child(3n+2) h3 { border-color: var(--orange); }
+  .grid > div:nth-child(3n) h3 { border-color: var(--yellow); }
+  .grid .tag { color: var(--ink-soft); margin: 6px 0 14px; }
+  .grid ul { margin: 0; padding: 0 0 0 20px; }
+  .grid li { margin-bottom: 6px; }
+
+  .check { background: var(--night); color: #fff; }
+  .check .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .check .lead { color: rgba(255,255,255,.82); }
+  .sheet { background: #fff; color: var(--ink); padding: 26px; }
+  .sheet .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; margin-bottom: 8px; }
+  .sheet .top b { font-family: var(--slab); font-weight: 500; font-size: 21px; }
+  .sheet dl { margin: 0; }
+  .sheet dl div { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .sheet dt { font-weight: 600; color: #B83200; }
+  .sheet .look dt { color: var(--blue-deep); }
+  .sheet dd { margin: 0; }
+
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-family: var(--slab); font-size: 21px; padding: 22px 40px 22px 0; position: relative; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 18px; font-size: 26px; color: var(--blue-deep); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { color: var(--ink-soft); max-width: 70ch; padding-bottom: 24px; }
+  .faq .list { margin-top: 44px; }
+
+  .ask { background: var(--paper-alt); }
+  .ask .btn { margin-top: 32px; }
+
+  footer.site { padding: 44px 0; font-size: 14px; color: var(--muted); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  footer.site img { height: 34px; width: auto; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 960px) {
+    section { padding: 78px 0; }
+    .hero { padding: 68px 0 76px; }
+    .hero .wrap, .why .wrap, .steps, .check .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .grid > div h3, .grid > div:nth-child(3n) h3, .grid > div:nth-child(3n+2) h3 { border-color: var(--blue); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    header.site .wrap { height: 70px; }
+    header.site .logo img { height: 36px; }
+    .menu-btn { display: block; }
+    nav.main { display: none; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: #fff; padding: 8px 20px 20px; box-shadow: 0 10px 20px rgba(0,0,0,.08); }
+    nav.main.open { display: flex; }
+    nav.main a, nav.main a.cta { padding: 14px 0; width: 100%; border: 0; border-bottom: 1px solid var(--line); }
+    .grid { grid-template-columns: 1fr; gap: 36px; }
+    .kinds thead { display: none; }
+    .kinds tr { display: block; border-top: 1px solid #D3D9DF; padding: 18px 0; }
+    .kinds tbody th, .kinds td { display: block; width: auto; border: 0; padding: 0 0 8px; }
+    .page, .sheet { padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Wild Thomas Group home"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="main" id="nav">
+      <a href="#setup">How setup works</a>
+      <a href="#does">What it does</a>
+      <a href="#questions">Questions</a>
+      <a href="../">WTG home</a>
+      <a class="cta" href="#ask">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Your own designer and office admin, set up your way.</h1>
+      <p class="lede">WTG Software for Consultants prepares the design work for your review, runs the office side and learns how your firm works.</p>
+      <p class="who">For small engineering, architecture and interior design firms.  No AI experience needed.</p>
+      <div class="btns">
+        <a class="btn primary" href="#ask">Get in touch</a>
+        <a class="btn ghost" href="#setup">See how setup works</a>
+      </div>
+      <p class="status">Being built and tested now.  Not for sale yet.</p>
+    </div>
+    <div class="page">
+      <div class="top"><b>Your morning page</b><span>Sample, made-up jobs</span></div>
+      <ul>
+        <li><b>Urgent: Maple Street Clinic</b><span>Permit comments are due Thursday.  Answers are drafted for your review.</span></li>
+        <li><b>10am: site visit, Harbour Lofts</b><span>Four things to check.  The list is on your phone.</span></li>
+        <li><b>Waiting: architect, 9 days</b><span>Ceiling heights for Level 2.  A reminder is in your drafts.</span></li>
+        <li><b>Ready to invoice: Oakridge School</b><span>The tender set went out Friday and hasn't been billed.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>You didn't start a firm to do paperwork</h2>
+    <div>
+      <p>Small firms lose hours to filing, chasing, formatting and checking.  The principal carries every job in their head, and the same mistakes come back on the next set of drawings.</p>
+      <p>We're a small mechanical and electrical firm with the same problem.  We built a system around Claude, the AI assistant made by Anthropic, to help run our own office, and we use it on real jobs.</p>
+      <p>Now we're turning it into something other firms can have, without the hundreds of hours it took us.</p>
+    </div>
+  </div>
+</section>
+
+<section class="kinds">
+  <div class="wrap">
+    <h2>It starts ready, then it becomes yours</h2>
+    <p class="lead">Every consultant does a lot of the same work, and every one does some of it differently.  You start with general versions of our tools and checklists, then shape them to your firm.</p>
+    <table>
+      <thead><tr><th scope="col">What</th><th scope="col">For example</th><th scope="col">What you get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The same for everyone</th><td>Title blocks filled in, sheets that fit, notes that don't overlap, a check before anything goes out</td><td>Ready to use</td></tr>
+        <tr><th scope="row">Everyone has their own way</th><td>Layer names, sheet order, how an invoice looks</td><td>A sensible starting point and one question</td></tr>
+        <tr><th scope="row">Yours alone</th><td>Where you like the light switch, what your repeat clients always want</td><td>Learned from your old drawings and your corrections</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap steps">
+    <div>
+      <h2>It walks you through setup</h2>
+      <p class="lead">One function at a time, in plain words.  Stop whenever you like and carry on another day.</p>
+      <div class="talk">
+        <p>"I can check a drawing set before it goes out."</p>
+        <p>"To do that, I need to know where your issued drawings are.  I found a folder called Issued.  Is that the one?"</p>
+        <p>"I can list what I find, or also draft the note to whoever fixes it.  Which would you like?"</p>
+        <p class="cap">How a setup conversation sounds</p>
+      </div>
+    </div>
+    <ol>
+      <li><h3>Install it</h3><p>Add it to Claude and say "get started".</p></li>
+      <li><h3>See what it can do</h3><p>It explains the functions, suggests where to start and you pick.</p></li>
+      <li><h3>Tell it what it needs</h3><p>It looks through your folders first, so it asks only what it couldn't find.</p></li>
+      <li><h3>Choose how you like it</h3><p>This way or that way.  If you're in a hurry, tell it to use its own picks.</p></li>
+      <li><h3>Try it on a real job</h3><p>You correct it and it remembers.  You finish with a working setup and a one page guide.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="does" id="does">
+  <div class="wrap">
+    <h2>What it can help with</h2>
+    <p class="lead">There are 88 functions to choose from.  Here's a taste.  Take what you want and leave the rest.</p>
+    <div class="grid">
+      <div><h3>Run your day</h3><p class="tag">Start every morning knowing what matters.</p><ul><li>One page for the day</li><li>A punch list for every job</li><li>Who owes you an answer</li></ul></div>
+      <div><h3>Email and writing</h3><p class="tag">It learns to sound like you.</p><ul><li>Drafts in your voice</li><li>Questions nobody answered</li><li>Letters and reports in your format</li></ul></div>
+      <div><h3>Filing</h3><p class="tag">Nothing sits in Downloads.</p><ul><li>Job email and photos filed</li><li>Your naming rules</li><li>Old versions always kept</li></ul></div>
+      <div><h3>Winning work</h3><p class="tag">From first call to a running job.</p><ul><li>Proposals from your closest past job</li><li>New jobs set up in one step</li><li>Past jobs worth starting from</li></ul></div>
+      <div><h3>Site visits</h3><p class="tag">Come home with everything you need.</p><ul><li>A checklist for each kind of job</li><li>Coaching for newer staff</li><li>Spoken notes turned into a report</li></ul></div>
+      <div><h3>Your libraries</h3><p class="tag">The big clean-up you never get to.</p><ul><li>Your symbols, blocks and layers</li><li>Your title blocks and templates</li><li>Details, specs and products</li></ul></div>
+      <div><h3>Design and drawings</h3><p class="tag">Drawn your way, for your review.</p><ul><li>AutoCAD drawings with your layers and symbols</li><li>Diagrams from photos and talk</li><li>Live calculations and schedules</li></ul></div>
+      <div><h3>Permits and construction</h3><p class="tag">The paperwork, ready for your review.</p><ul><li>Forms filled in</li><li>Answers to review comments</li><li>What's still missing at closeout</li></ul></div>
+      <div><h3>Money</h3><p class="tag">Bill what you've earned.</p><ul><li>Work that went out and wasn't billed</li><li>Invoices prepared</li><li>Who is late, with a reminder drafted</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="check">
+  <div class="wrap">
+    <div>
+      <h2>Catch it before the city does</h2>
+      <p class="lead">It holds your plans, schedules and notes against each other and lists what doesn't match.  You decide what's real.</p>
+    </div>
+    <div class="sheet">
+      <div class="top"><b>What a check looks like</b><span>Sample, made-up job</span></div>
+      <dl>
+        <div><dt>Fix</dt><dd>Exhaust fan EF-3 is on the plan and isn't in the fan schedule.</dd></div>
+        <div><dt>Fix</dt><dd>Door 112 is 45 minutes on the plan and 20 minutes in the door schedule.</dd></div>
+        <div class="look"><dt>Look</dt><dd>Room 110 is called Storage on one sheet and Clean Utility on another.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="list">
+      <details open><summary>Will it send or sign anything for me?</summary><p>No.  It prepares and you decide.  Emails stay as drafts, forms wait for you to submit them, and it never pays, signs or seals.</p></details>
+      <details><summary>Does it replace the engineer or architect?</summary><p>No.  Think of it as a full designer and an office admin person on your team.  It prepares the calculations, drawings, schedules and specs.  The engineer or architect reviews them, makes the final decisions and signs.</p></details>
+      <details><summary>Will the drawings be perfect the first time?</summary><p>No, and neither are a new designer's.  The drawings get better as it learns from your old drawings and your markups.  The office side is useful right away.</p></details>
+      <details><summary>What do I need?</summary><p>A paid Claude plan, a computer and the folders where your jobs are.  Some of the checking tools also use a free program.  Without it, those checks take longer.</p></details>
+      <details><summary>What about private files?</summary><p>You choose the folders it can work in and name anything it must never open.  What it reads is handled by Claude under your own Claude account.</p></details>
+      <details><summary>When can I get it?</summary><p>We're still building and testing it, and it isn't for sale yet.  Get in touch if you'd like to hear when it's ready.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <h2>Tell us what eats your time</h2>
+    <p class="lead">Tell us what kind of firm you have and which job you'd hand off first.  It helps us decide what to finish next.</p>
+    <a class="btn primary" href="mailto:william@wtgengineers.com?subject=WTG%20Software%20for%20Consultants">Email William</a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="../"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG home"></a>
+    <span>Claude is made by Anthropic.  WTG isn't part of or endorsed by Anthropic.</span>
+    <span>&copy; 2026 Wild Thomas Group Inc.</span>
+  </div>
+</footer>
+
+<script>
+  /* Same monthly logo order as the home page: change both together. */
+  (function () {
+    var order = ['1', '2', '4', '11', '9'], d = new Date();
+    var i = ((d.getFullYear() - 2026) * 12 + d.getMonth() - 11) % order.length;
+    if (i < 0) i += order.length;
+    document.querySelectorAll('img.wtg-rot').forEach(function (img) {
+      var plain = img.src;
+      img.onerror = function () { img.onerror = null; img.src = plain; };
+      img.src = '../logos/wtg-logo-' + order[i] + '-colour.png';
+    });
+  })();
+  (function () {
+    var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+    function shut() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function () { btn.setAttribute('aria-expanded', nav.classList.toggle('open') ? 'true' : 'false'); });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
+  })();
+</script>
+</body>
+</html>
