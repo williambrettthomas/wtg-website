@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WTG Software for Consultants | Wild Thomas Group</title>
-<meta name="description" content="A designer and office admin in one, for small engineering, architecture and interior design firms. It prepares the design work, runs the office side and learns the way your firm works. No AI experience needed.">
+<title>WTG Plugin for Consultants | Wild Thomas Group</title>
+<meta name="description" content="A designer and office admin in one, for small engineering, architecture, interior design and contracting firms. It prepares the design work, runs the office side and learns the way your firm works. No AI experience needed.">
 <meta name="author" content="William Thomas">
-<!-- Draft: search engines are told to skip this page. Take the next line out when the page is announced. -->
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.wtgengineers.com/software/">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +42,8 @@
   .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .08em; cursor: pointer; padding: 12px 0; }
 
   .hero { background: var(--night); color: #fff; padding: 96px 0 104px; }
-  .hero .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 72px; align-items: center; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .hero .wrap > div { min-width: 0; }
   .hero h1 { font-size: clamp(38px, 5vw, 64px); max-width: 14ch; }
   .hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: rgba(255,255,255,.86); max-width: 46ch; margin: 24px 0 14px; }
   .hero .who { color: var(--yellow); font-weight: 600; margin-bottom: 34px; }
@@ -55,15 +55,38 @@
   .btn.ghost:hover { background: #fff; color: var(--ink); }
   .status { margin-top: 24px; font-size: 16px; color: rgba(255,255,255,.72); }
 
-  .page { background: #fff; color: var(--ink); padding: 26px 26px 10px; }
-  .page .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-bottom: 14px; border-bottom: 3px solid var(--blue); }
-  .page .top b { font-family: var(--slab); font-weight: 500; font-size: 21px; }
-  .page .top span, .sheet .top span { font-size: 14px; color: var(--muted); }
-  .page ul { list-style: none; margin: 0; padding: 0; }
-  .page li { padding: 14px 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-  .page li:last-child { border-bottom: 0; }
-  .page li b { display: block; font-weight: 600; }
-  .page li span { font-size: 16px; color: var(--ink-soft); }
+  .page { background: #fff; color: var(--ink); padding: 26px 26px 14px; }
+  .sheet .top span { font-size: 14px; color: var(--muted); }
+  .show[hidden], .more[hidden] { display: none; }
+  .says { width: 100%; border-collapse: collapse; }
+  .says th { text-align: left; font-size: 15px; font-weight: 600; color: var(--muted); padding: 0 0 10px; border-bottom: 3px solid var(--blue); }
+  .says td { width: 50%; vertical-align: top; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); line-height: 1.4; font-size: 17px; color: var(--ink-soft); }
+  .says td:first-child { font-weight: 600; color: var(--ink); }
+  .says tbody tr:last-child td { border-bottom: 0; }
+  .show .lab { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .show .q { font-family: var(--slab); font-size: 21px; line-height: 1.35; margin: 2px 0 16px; padding-bottom: 16px; border-bottom: 3px solid var(--blue); }
+  .show .get { font-weight: 600; margin: 2px 0 14px; line-height: 1.4; }
+  .show .cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .show .pic { display: block; border: 1px solid var(--line); padding: 12px; }
+  .show .pic img { width: 100%; height: auto; max-height: 380px; object-fit: contain; }
+  .paper { border: 1px solid var(--line); background: var(--paper-alt); padding: 18px 20px; font-size: 16px; line-height: 1.45; }
+  .paper h3 { font-size: 19px; margin-bottom: 8px; }
+  .paper p { margin-bottom: 10px; }
+  .paper p:last-child { margin-bottom: 0; }
+  .paper dl { margin: 0; }
+  .paper dl div { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .paper dt { font-weight: 600; color: var(--blue-deep); }
+  .paper dd { margin: 0; }
+  .more { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 6px; }
+  .more button { font: inherit; font-size: 16px; font-weight: 600; color: var(--blue-deep); background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .more span { font-size: 14px; color: var(--muted); }
+
+  .hero .made { font-family: var(--slab); font-size: 22px; margin-bottom: 18px; }
+  .own { background: var(--paper-alt); padding: 84px 0; }
+  .own .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .own .wrap > div { border-left: 6px solid var(--yellow); padding-left: 32px; }
+  .own p { font-size: 21px; margin-bottom: 18px; }
+  .own p:last-child { margin-bottom: 0; }
 
   .why .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; }
   .why p { font-size: 20px; color: var(--ink-soft); margin-bottom: 20px; }
@@ -94,6 +117,7 @@
   .grid .tag { color: var(--ink-soft); margin: 6px 0 14px; }
   .grid ul { margin: 0; padding: 0 0 0 20px; }
   .grid li { margin-bottom: 6px; }
+  .grid .full .btn { margin-top: 6px; }
 
   .check { background: var(--night); color: #fff; }
   .check .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
@@ -127,7 +151,7 @@
   @media (max-width: 960px) {
     section { padding: 78px 0; }
     .hero { padding: 68px 0 76px; }
-    .hero .wrap, .why .wrap, .steps, .check .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .hero .wrap, .own .wrap, .why .wrap, .steps, .check .wrap { grid-template-columns: 1fr; gap: 44px; }
     .grid { grid-template-columns: 1fr 1fr; }
     .grid > div h3, .grid > div:nth-child(3n) h3, .grid > div:nth-child(3n+2) h3 { border-color: var(--blue); }
   }
@@ -146,6 +170,7 @@
     .kinds tbody th, .kinds td { display: block; width: auto; border: 0; padding: 0 0 8px; }
     .page, .sheet { padding-left: 20px; padding-right: 20px; }
   }
+.ask .or{margin-top:18px;font-size:16px}.ask .or a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -157,9 +182,10 @@
     <nav class="main" id="nav">
       <a href="#setup">How setup works</a>
       <a href="#does">What it does</a>
+      <a href="WTG-Plugin-for-Consultants.pdf">PDF</a>
       <a href="#questions">Questions</a>
       <a href="../">WTG home</a>
-      <a class="cta" href="#ask">Get in touch</a>
+      <a class="cta" href="#ask">Be a beta tester</a>
     </nav>
   </div>
 </header>
@@ -168,23 +194,86 @@
 <section class="hero">
   <div class="wrap">
     <div>
+      <p class="made">WTG Plugin for Consultants</p>
       <h1>Your own designer and office admin, set up your way.</h1>
-      <p class="lede">WTG Software for Consultants prepares the design work for your review, runs the office side and learns how your firm works.</p>
-      <p class="who">For small engineering, architecture and interior design firms.  No AI experience needed.</p>
+      <p class="lede">It prepares the design work for your review, runs the office side and gets better every week.</p>
+      <p class="who">For small engineering, architecture, interior design and contracting firms.  No AI experience needed.</p>
       <div class="btns">
-        <a class="btn primary" href="#ask">Get in touch</a>
-        <a class="btn ghost" href="#setup">See how setup works</a>
+        <a class="btn primary" href="WTG-Plugin-for-Consultants.pdf">Read the PDF, 11 pages</a>
+        <a class="btn ghost" href="#ask">Be a beta tester</a>
       </div>
-      <p class="status">Being built and tested now.  Not for sale yet.</p>
+      <p class="status">Works inside Claude.  Made by WTG, not by Anthropic.<br>Beta version.  Not for sale yet.</p>
     </div>
     <div class="page">
-      <div class="top"><b>Your morning page</b><span>Sample, made-up jobs</span></div>
-      <ul>
-        <li><b>Urgent: Maple Street Clinic</b><span>Permit comments are due Thursday.  Answers are drafted for your review.</span></li>
-        <li><b>10am: site visit, Harbour Lofts</b><span>Four things to check.  The list is on your phone.</span></li>
-        <li><b>Waiting: architect, 9 days</b><span>Ceiling heights for Level 2.  A reminder is in your drafts.</span></li>
-        <li><b>Ready to invoice: Oakridge School</b><span>The tender set went out Friday and hasn't been billed.</span></li>
-      </ul>
+      <article class="show">
+        <table class="says">
+          <thead><tr><th scope="col">You say</th><th scope="col">You get</th></tr></thead>
+          <tbody>
+          <tr><td>Check this set before it goes out</td><td>Every mismatch listed, with the sheets it's on</td></tr>
+          <tr><td>What do I need for the permit?</td><td>The forms filled in, and a list of what's still missing</td></tr>
+          <tr><td>Find me a rooftop unit that fits</td><td>A few that suit the job, with their cut sheets</td></tr>
+          <tr><td>Who still owes me an answer?</td><td>Names, jobs and how many days it's been</td></tr>
+          <tr><td>What can I bill?</td><td>The work that went out and wasn't billed yet</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="show" hidden>
+        <p class="lab">You say as you walk the site and take photos</p>
+        <p class="q">"This is the main switch, 400 amps.  It feeds panel DP-1, and that feeds a transformer, a panel and the rooftop unit."</p>
+        <p class="lab">You get</p>
+        <p class="get">The single line diagram, drawn by the time you're back at your desk.</p>
+        <a class="pic" href="sample-single-line.png"><img src="sample-single-line.png" width="989" height="846" alt="A single line diagram: main switch, utility meter and panel DP-1 feeding a transformer with panel LP-1, panel PP-1 and rooftop unit RTU-1"></a>
+        <p class="cap">Drawn by the plugin for a made-up job.  Click the drawing to see it larger.</p>
+      </article>
+      <article class="show" hidden>
+        <p class="lab">You say as you walk the site and take photos</p>
+        <p class="q">"The owner wants the front desk moved two feet.  The electrical panel is full.  Here's the nameplate on the old furnace."</p>
+        <p class="lab">You get</p>
+        <p class="get">The full site visit report, ready to read when you get home.</p>
+        <div class="paper">
+          <h3>Site visit report</h3>
+          <dl>
+            <div><dt>Decided</dt><dd>Move the front desk two feet.  Owner, on site.</dd></div>
+            <div><dt>Seen</dt><dd>Panel LP-1 is full.  See photo 12.</dd></div>
+            <div><dt>To do</dt><dd>Contractor to price a new panel.</dd></div>
+            <div><dt>Unknown</dt><dd>The size of the gas meter.</dd></div>
+            <div><dt>Enclosed</dt><dd>24 photos and 3 cut sheets, found from the nameplates.</dd></div>
+          </dl>
+        </div>
+        <p class="cap">Sample, for a made-up job</p>
+      </article>
+      <article class="show" hidden>
+        <p class="lab">You say</p>
+        <p class="q">"Draw the HVAC plan for the clinic."</p>
+        <p class="lab">You get</p>
+        <p class="get">A draft with your symbols and your layers, for your engineer to review.</p>
+        <a class="pic" href="sample-hvac-plan.png"><img src="sample-hvac-plan.png" width="1510" height="963" alt="An HVAC plan of a small clinic with ducts, diffusers, air volumes and a rooftop unit"></a>
+        <p class="cap">Drawn by the plugin for a made-up job.  Click the drawing to see it larger.</p>
+      </article>
+      <article class="show" hidden>
+        <p class="lab">You say</p>
+        <p class="q">"Tell the owner the permit is late, and why."</p>
+        <p class="lab">You get</p>
+        <p class="get">The email, in your own words, waiting in your drafts.</p>
+        <div class="paper">
+          <p>Hi Dana,</p>
+          <p>The city needs one more week on the permit.  They asked for the fire rating of the new corridor door, and we sent it this morning.</p>
+          <p>The contractor can start on the demolition as planned.  I'll call you as soon as we hear.</p>
+          <p>Thanks,</p>
+        </div>
+        <p class="cap">Sample, for a made-up job</p>
+      </article>
+      <div class="more" hidden><button type="button">Show me another</button><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="own">
+  <div class="wrap">
+    <h2>Could you build this yourself?  <span style="white-space:nowrap">Yes.  We did.</span></h2>
+    <div>
+      <p>It took us hundreds of hours of building it, using it on real jobs and fixing what didn't work.  Start with ours, and spend your time making it fit your firm.</p>
+      <p><b>You're not locked into our way of doing anything.</b>  This is a base to build on.  Tell it in plain words how your firm writes, files, draws and checks, and it changes to match.</p>
     </div>
   </div>
 </section>
@@ -194,22 +283,21 @@
     <h2>You didn't start a firm to do paperwork</h2>
     <div>
       <p>Small firms lose hours to filing, chasing, formatting and checking.  The principal carries every job in their head, and the same mistakes come back on the next set of drawings.</p>
-      <p>We're a small mechanical and electrical firm with the same problem.  We built a system around Claude, the AI assistant made by Anthropic, to help run our own office, and we use it on real jobs.</p>
-      <p>Now we're turning it into something other firms can have, without the hundreds of hours it took us.</p>
+      <p>We're a small mechanical and electrical firm with the same problem.  We built a system around Claude, the AI assistant made by Anthropic, to run our own office, and we use it on real jobs.  Now other firms can start where we are, even if they're new to AI or short on time.</p>
     </div>
   </div>
 </section>
 
 <section class="kinds">
   <div class="wrap">
-    <h2>It starts ready, then it becomes yours</h2>
-    <p class="lead">Every consultant does a lot of the same work, and every one does some of it differently.  You start with general versions of our tools and checklists, then shape them to your firm.</p>
+    <h2>We set up the base, you teach it your way</h2>
+    <p class="lead">We haven't taught it how to do your designs.  It learns that from your own past work and from you.  The more good work you show it, the closer it gets.</p>
     <table>
-      <thead><tr><th scope="col">What</th><th scope="col">For example</th><th scope="col">What you get</th></tr></thead>
+      <thead><tr><th scope="col">What</th><th scope="col">For example</th><th scope="col">Where it comes from</th></tr></thead>
       <tbody>
-        <tr><th scope="row">The same for everyone</th><td>Title blocks filled in, sheets that fit, notes that don't overlap, a check before anything goes out</td><td>Ready to use</td></tr>
-        <tr><th scope="row">Everyone has their own way</th><td>Layer names, sheet order, how an invoice looks</td><td>A sensible starting point and one question</td></tr>
-        <tr><th scope="row">Yours alone</th><td>Where you like the light switch, what your repeat clients always want</td><td>Learned from your old drawings and your corrections</td></tr>
+        <tr><th scope="row">The base</th><td>Sheets, title blocks, layers, lists and tools, and a check before anything goes out</td><td>It's there when you start</td></tr>
+        <tr><th scope="row">Your style</th><td>Layer names, sheet order, how a letter or an invoice looks</td><td>Your own files, and a question when it isn't sure</td></tr>
+        <tr><th scope="row">Your design</th><td>Your details, specs and calculations, and what your repeat clients always want</td><td>Your best past jobs and your corrections</td></tr>
       </tbody>
     </table>
   </div>
@@ -228,12 +316,14 @@
       </div>
     </div>
     <ol>
-      <li><h3>Install it</h3><p>Add it to Claude and say "get started".</p></li>
-      <li><h3>Let it get to know you</h3><p>A short interview, mostly answers you click, so every chat knows you and your firm.</p></li>
-      <li><h3>See what it can do</h3><p>It explains the functions, suggests where to start and you pick.</p></li>
-      <li><h3>Tell it what it needs</h3><p>It looks through your folders first, so it asks only what it couldn't find.</p></li>
-      <li><h3>Choose how you like it</h3><p>This way or that way.  If you're in a hurry, tell it to use its own picks.</p></li>
-      <li><h3>Try it on a real job</h3><p>You correct it and it remembers.  You finish with a working setup and a one page guide.</p></li>
+      <li><h3>Add it to Claude</h3><p>Type "get started" and it takes it from there.</p></li>
+      <li><h3>It gets to know you</h3><p>A few short questions in plain chat, so it knows you, your firm and how you like to work.</p></li>
+      <li><h3>It finds your things</h3><p>It looks through the folders you name and shows you where it thinks everything is.  You correct what's wrong.</p></li>
+      <li><h3>You see what it can do</h3><p>It shows you all 11 areas in plain words and suggests where to start.</p></li>
+      <li><h3>You set up one function at a time</h3><p>Each one comes with what it does, where it looks and where the result goes.  You say if you want it.</p></li>
+      <li><h3>You start with one or two jobs</h3><p>Try it on real work.  Add your other jobs when you're ready.</p></li>
+      <li><h3>You teach it</h3><p>Show it your best drawings, details, specs, calculations and letters.  Correct it once and it remembers.</p></li>
+      <li><h3>You keep a guide</h3><p>A PDF that explains every function and shows exactly how yours is set up.</p></li>
     </ol>
   </div>
 </section>
@@ -241,17 +331,20 @@
 <section class="does" id="does">
   <div class="wrap">
     <h2>What it can help with</h2>
-    <p class="lead">There are 89 functions to choose from.  Here's a taste.  Take what you want and leave the rest.</p>
+    <p class="lead">87 functions in 11 areas, and 16 more that are always there.  Here are a few from each.  Take what you want and leave the rest.</p>
     <div class="grid">
-      <div><h3>Run your day</h3><p class="tag">Start every morning knowing what matters.</p><ul><li>One page for the day</li><li>A punch list for every job</li><li>What you're waiting on from others</li></ul></div>
-      <div><h3>Email and writing</h3><p class="tag">It learns to sound like you.</p><ul><li>Drafts in your voice</li><li>Questions nobody answered</li><li>Letters and reports in your format</li></ul></div>
-      <div><h3>Filing</h3><p class="tag">Nothing sits in Downloads.</p><ul><li>Job email and photos filed</li><li>Your naming rules</li><li>Old versions always kept</li></ul></div>
-      <div><h3>Winning work</h3><p class="tag">From first call to a running job.</p><ul><li>Proposals from your closest past job</li><li>New jobs set up in one step</li><li>Past jobs worth starting from</li></ul></div>
-      <div><h3>Site visits</h3><p class="tag">Come home with everything you need.</p><ul><li>A checklist for each kind of job</li><li>Coaching for newer staff</li><li>Spoken notes turned into a report</li></ul></div>
-      <div><h3>Your libraries</h3><p class="tag">The big clean-up you never get to.</p><ul><li>Your symbols, blocks and layers</li><li>Your title blocks and templates</li><li>Details, specs and products</li></ul></div>
-      <div><h3>Design and drawings</h3><p class="tag">Drawn your way, for your review.</p><ul><li>AutoCAD drawings with your layers and symbols</li><li>Diagrams from photos and talk</li><li>Live calculations and schedules</li><li>The owner's decisions, tracked and put on the drawings</li></ul></div>
-      <div><h3>Permits and construction</h3><p class="tag">The paperwork, ready for your review.</p><ul><li>Forms filled in</li><li>Answers to review comments</li><li>What's still missing at closeout</li></ul></div>
-      <div><h3>Money</h3><p class="tag">Bill what you've earned.</p><ul><li>Work that went out and wasn't billed</li><li>Invoices prepared</li><li>Who is late, with a reminder drafted</li></ul></div>
+      <div><h3>Your day</h3><p class="tag">One page for the whole day, and a list for every job behind it.</p><ul><li>A daily page that shows what's urgent, who's waiting and what to bill</li><li>A punch list for every job</li><li>Reminders that stay until you take them off</li></ul></div>
+      <div><h3>Email, letters and reports</h3><p class="tag">It writes, you read and send.</p><ul><li>Drafts that sound like you</li><li>Letters and reports on your own letterhead</li></ul></div>
+      <div><h3>Site visits and meetings</h3><p class="tag">Come home with everything you need.</p><ul><li>A visit list ready before you go</li><li>Spoken notes and photos turned into a report</li><li>Cut sheets found from a photo of the nameplate</li></ul></div>
+      <div><h3>Filing and contacts</h3><p class="tag">Everything in its place, named your way.</p><ul><li>Job email and scans filed in the right folder</li><li>Contacts saved as they show up</li></ul></div>
+      <div><h3>Design</h3><p class="tag">It prepares, your engineer or architect reviews and signs.</p><ul><li>Calculations in spreadsheets you can change</li><li>Equipment picked with its cut sheets</li><li>Specs written from your own master</li></ul></div>
+      <div><h3>CAD and drawings</h3><p class="tag">Your own symbols and layers, always on copies.</p><ul><li>Plans and details drafted with your layers</li><li>Mark up a plan on site, on a tablet or on paper, and it draws what's there</li><li>Legends that make themselves, with only the symbols used</li><li>The owner's decisions tracked and put right on the drawings</li></ul></div>
+      <div><h3>Checking before it goes out</h3><p class="tag">A second pair of eyes on every set.</p><ul><li>Plans, schedules and specs compared</li><li>Your own past misses turned into a checklist</li></ul></div>
+      <div><h3>New work and new jobs</h3><p class="tag">From the first request to a job that's set up.</p><ul><li>Proposals built from your closest past job</li><li>A new job set up in one step</li></ul></div>
+      <div><h3>Permits, tender and construction</h3><p class="tag">The paperwork between the drawings and the finished building.</p><ul><li>Permit submissions prepared for you to sign and submit</li><li>Bids compared side by side</li><li>Shop drawings checked against your schedules</li><li>Quantities taken off your drawings and priced from your own rates</li></ul></div>
+      <div><h3>Money</h3><p class="tag">It does the data entry once you say yes.  It never pays a bill or moves money.</p><ul><li>Data entry in QuickBooks</li><li>Your hours tracked and put in your timesheet</li><li>Work that went out and wasn't billed</li><li>Who's late, with a reminder drafted</li></ul></div>
+      <div><h3>Getting better</h3><p class="tag">What it does by itself, at night and at the end of the week, if you want.</p><ul><li>It learns from what you change in its drafts, and from your past jobs</li><li>One page a week on what got better</li></ul></div>
+      <div class="full"><h3>Every function</h3><p class="tag">All of them, one line each, sorted by area.</p><a class="btn primary" href="WTG-Plugin-for-Consultants.pdf">Read the full list (PDF)</a></div>
     </div>
   </div>
 </section>
@@ -277,21 +370,24 @@
   <div class="wrap">
     <h2>Questions</h2>
     <div class="list">
-      <details open><summary>Will it send or sign anything for me?</summary><p>No.  It prepares and you decide.  Emails stay as drafts, forms wait for you to submit them, and it never pays, signs or seals.</p></details>
+      <details open><summary>Will it send or sign anything for me?</summary><p>It prepares and you decide.  Emails wait in your drafts and forms wait for you to submit.  Sending, sharing, deleting and paying start locked, and only you can change that.  It signs or seals only a document you've read and told it to sign.</p></details>
       <details><summary>Does it replace the engineer or architect?</summary><p>No.  Think of it as a full designer and an office admin person on your team.  It prepares the calculations, drawings, schedules and specs.  The engineer or architect reviews them, makes the final decisions and signs.</p></details>
       <details><summary>Will the drawings be perfect the first time?</summary><p>No, and neither are a new designer's.  The drawings get better as it learns from your old drawings and your markups.  The office side is useful right away.</p></details>
-      <details><summary>What do I need?</summary><p>A paid Claude plan, a computer and the folders where your jobs are.  Some of the checking tools also use a free program.  Without it, those checks take longer.</p></details>
-      <details><summary>What about private files?</summary><p>You choose the folders it can work in and name anything it must never open.  What it reads is handled by Claude under your own Claude account.</p></details>
-      <details><summary>When can I get it?</summary><p>We're still building and testing it, and it isn't for sale yet.  Get in touch if you'd like to hear when it's ready.</p></details>
+      <details><summary>What do I need?</summary><p>A paid Claude plan, bought from Anthropic, a Windows computer and the folders where your jobs are.  For drawings, AutoCAD or AutoCAD LT 2024 or newer.</p></details>
+      <details><summary>Does it work with the programs I use?</summary><p>Built around Windows, Outlook, Gmail, Excel, AutoCAD, QuickBooks and Dropbox.  If you use something else, tell Claude during setup and it will adapt the plugin with you.  We haven't tested every combination, so check the first few results.</p></details>
+      <details><summary>I already use Claude.  Will it change my setup?</summary><p>No.  It goes in beside what you have, and everything you have stays as it is.  An update never changes a function you already use either.  New and better ones are offered by name, and go in only when you say yes.</p></details>
+      <details><summary>What about private files?</summary><p>They stay in your own folders.  What Claude reads is processed by Anthropic under the terms of your Claude plan.  You can mark any client or job off limits.</p></details>
+      <details><summary>When can I get it?</summary><p>It's a beta version now, and it isn't for sale yet.  You can ask to be a beta tester, or ask us to tell you when it's ready.</p></details>
     </div>
   </div>
 </section>
 
 <section class="ask" id="ask">
   <div class="wrap">
-    <h2>Tell us what eats your time</h2>
-    <p class="lead">Tell us what kind of firm you have and which job you'd hand off first.  It helps us decide what to finish next.</p>
-    <a class="btn primary" href="mailto:william@wtgengineers.com?subject=WTG%20Software%20for%20Consultants">Email William</a>
+    <h2>Be a beta tester</h2>
+    <p class="lead">Try it on your own jobs and tell us what works and what doesn't.  The plugin is free while the test runs.  You need your own paid Claude plan, and there's a one-page agreement to sign first.  We're starting with a small group.</p>
+    <a class="btn primary" href="mailto:feedback@wtgengineers.com?subject=Beta%20tester%20-%20WTG%20Plugin%20for%20Consultants&amp;body=My%20name%20and%20firm%3A%0D%0AWhat%20kind%20of%20firm%2C%20and%20how%20many%20people%3A%0D%0APrograms%20we%20use%20%28email%2C%20drawings%2C%20bookkeeping%29%3A%0D%0ADo%20I%20use%20Claude%20already%3A%0D%0AThe%20job%20I%27d%20hand%20off%20first%3A">Ask to be a beta tester</a>
+    <p class="or">Or write to <a href="mailto:feedback@wtgengineers.com">feedback@wtgengineers.com</a>, also with a question or an idea.</p>
   </div>
 </section>
 </main>
@@ -299,12 +395,26 @@
 <footer class="site">
   <div class="wrap">
     <a href="../"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG home"></a>
-    <span>Claude is made by Anthropic.  WTG isn't part of or endorsed by Anthropic.</span>
-    <span>&copy; 2026 Wild Thomas Group Inc.</span>
+    <span>Claude is made by Anthropic.  Wild Thomas Group Inc. isn't affiliated with or endorsed by Anthropic.</span>
+    <span>&copy; 2027 Wild Thomas Group Inc.</span>
   </div>
 </footer>
 
 <script>
+  /* Five examples: another one each time the page opens, and one more with the button. */
+  (function () {
+    var all = document.querySelectorAll('.show'), more = document.querySelector('.more'), at = 0;
+    try { at = (parseInt(localStorage.getItem('wtg-example'), 10) + 1 || 0) % all.length; } catch (e) { at = Math.floor(Math.random() * all.length); }
+    function turn(i) {
+      at = i % all.length;
+      all.forEach(function (x, n) { x.hidden = n !== at; });
+      more.querySelector('span').textContent = (at + 1) + ' of ' + all.length;
+      try { localStorage.setItem('wtg-example', at); } catch (e) {}
+    }
+    more.hidden = false;
+    more.querySelector('button').addEventListener('click', function () { turn(at + 1); });
+    turn(at);
+  })();
   /* Same monthly logo order as the home page: change both together. */
   (function () {
     var order = ['1', '2', '4', '11', '9'], d = new Date();
