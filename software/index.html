@@ -171,6 +171,8 @@
     .page, .sheet { padding-left: 20px; padding-right: 20px; }
   }
 .ask .or{margin-top:18px;font-size:16px}.ask .or a{color:inherit;text-decoration:underline}
+.back{background:var(--night);color:#fff;padding:72px 0}.back .wrap{display:grid;grid-template-columns:5fr 7fr;gap:24px 80px;align-items:center}.back p{font-size:20px;color:rgba(255,255,255,.86)}.back a{color:#fff;text-decoration:underline;text-underline-offset:3px}@media (max-width:960px){.back .wrap{grid-template-columns:1fr}}
+footer.site a.t{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -377,8 +379,16 @@
       <details><summary>Does it work with the programs I use?</summary><p>Built around Windows, Outlook, Gmail, Excel, AutoCAD, QuickBooks and Dropbox.  If you use something else, tell Claude during setup and it will adapt the plugin with you.  We haven't tested every combination, so check the first few results.</p></details>
       <details><summary>I already use Claude.  Will it change my setup?</summary><p>No.  It goes in beside what you have, and everything you have stays as it is.  An update never changes a function you already use either.  New and better ones are offered by name, and go in only when you say yes.</p></details>
       <details><summary>What about private files?</summary><p>They stay in your own folders.  What Claude reads is processed by Anthropic under the terms of your Claude plan.  You can mark any client or job off limits.</p></details>
+      <details><summary>What if I don't like it?</summary><p>The beta test is free, and you can stop at any time.  When the plugin goes on sale, you have 90 days to get back every dollar you've paid us, no questions asked.  Your files, rules and notes stay yours.</p></details>
       <details><summary>When can I get it?</summary><p>It's a beta version now, and it isn't for sale yet.  You can ask to be a beta tester, or ask us to tell you when it's ready.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="back" id="refund">
+  <div class="wrap">
+    <h2>90 days to change your mind</h2>
+    <p>When it goes on sale, try it for 90 days.  If you don't love it, we give back every dollar you've paid us.  No questions asked.  <a href="terms.html">Read the terms</a></p>
   </div>
 </section>
 
@@ -396,6 +406,7 @@
   <div class="wrap">
     <a href="../"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG home"></a>
     <span>Claude is made by Anthropic.  Wild Thomas Group Inc. isn't affiliated with or endorsed by Anthropic.</span>
+    <a class="t" href="terms.html">Terms and refunds</a>
     <span>&copy; 2027 Wild Thomas Group Inc.</span>
   </div>
 </footer>

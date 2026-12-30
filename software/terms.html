@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms and refunds | WTG Plugin for Consultants</title>
+<meta name="description" content="The terms for WTG Plugin for Consultants in plain words, with the 90 day refund.">
+<meta name="author" content="William Thomas">
+<link rel="canonical" href="https://www.wtgengineers.com/software/terms.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1390F6; --blue-deep: #0B6FC4; --orange: #FB4D08; --yellow: #FBA50A;
+    --ink: #12181F; --ink-soft: #3D4752; --muted: #5F6A75; --line: #E3E7EB;
+    --paper: #FFFFFF; --paper-alt: #F4F6F8; --night: #0E141B;
+    --slab: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+    --sans: "Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { margin: 0; font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--slab); font-weight: 500; line-height: 1.15; margin: 0; letter-spacing: -0.005em; }
+  h2 { font-size: clamp(32px, 3.6vw, 46px); }
+  p { margin: 0; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  section { padding: 110px 0; }
+  .lead { font-size: 20px; color: var(--ink-soft); max-width: 62ch; margin-top: 20px; }
+
+  header.site { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+  header.site .logo img { height: 46px; width: auto; }
+  nav.main { display: flex; align-items: center; gap: 34px; }
+  nav.main a { text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: .04em; }
+  nav.main a:hover { color: var(--blue-deep); }
+  nav.main a.cta { border: 1.5px solid currentColor; padding: 9px 18px; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .08em; cursor: pointer; padding: 12px 0; }
+
+  .hero { background: var(--night); color: #fff; padding: 96px 0 104px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .hero .wrap > div { min-width: 0; }
+  .hero h1 { font-size: clamp(38px, 5vw, 64px); max-width: 14ch; }
+  .hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: rgba(255,255,255,.86); max-width: 46ch; margin: 24px 0 14px; }
+  .hero .who { color: var(--yellow); font-weight: 600; margin-bottom: 34px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; }
+  .btn.primary { background: var(--blue-deep); color: #fff; }
+  .btn.primary:hover { background: #095CA3; }
+  .btn.ghost { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+  .btn.ghost:hover { background: #fff; color: var(--ink); }
+  .status { margin-top: 24px; font-size: 16px; color: rgba(255,255,255,.72); }
+
+  .page { background: #fff; color: var(--ink); padding: 26px 26px 14px; }
+  .sheet .top span { font-size: 14px; color: var(--muted); }
+  .show[hidden], .more[hidden] { display: none; }
+  .says { width: 100%; border-collapse: collapse; }
+  .says th { text-align: left; font-size: 15px; font-weight: 600; color: var(--muted); padding: 0 0 10px; border-bottom: 3px solid var(--blue); }
+  .says td { width: 50%; vertical-align: top; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); line-height: 1.4; font-size: 17px; color: var(--ink-soft); }
+  .says td:first-child { font-weight: 600; color: var(--ink); }
+  .says tbody tr:last-child td { border-bottom: 0; }
+  .show .lab { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .show .q { font-family: var(--slab); font-size: 21px; line-height: 1.35; margin: 2px 0 16px; padding-bottom: 16px; border-bottom: 3px solid var(--blue); }
+  .show .get { font-weight: 600; margin: 2px 0 14px; line-height: 1.4; }
+  .show .cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .show .pic { display: block; border: 1px solid var(--line); padding: 12px; }
+  .show .pic img { width: 100%; height: auto; max-height: 380px; object-fit: contain; }
+  .paper { border: 1px solid var(--line); background: var(--paper-alt); padding: 18px 20px; font-size: 16px; line-height: 1.45; }
+  .paper h3 { font-size: 19px; margin-bottom: 8px; }
+  .paper p { margin-bottom: 10px; }
+  .paper p:last-child { margin-bottom: 0; }
+  .paper dl { margin: 0; }
+  .paper dl div { display: grid; grid-template-columns: 88px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .paper dt { font-weight: 600; color: var(--blue-deep); }
+  .paper dd { margin: 0; }
+  .more { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line); margin-top: 18px; padding-top: 6px; }
+  .more button { font: inherit; font-size: 16px; font-weight: 600; color: var(--blue-deep); background: none; border: 0; padding: 10px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .more span { font-size: 14px; color: var(--muted); }
+
+  .hero .made { font-family: var(--slab); font-size: 22px; margin-bottom: 18px; }
+  .own { background: var(--paper-alt); padding: 84px 0; }
+  .own .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .own .wrap > div { border-left: 6px solid var(--yellow); padding-left: 32px; }
+  .own p { font-size: 21px; margin-bottom: 18px; }
+  .own p:last-child { margin-bottom: 0; }
+
+  .why .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; }
+  .why p { font-size: 20px; color: var(--ink-soft); margin-bottom: 20px; }
+
+  .kinds { background: var(--paper-alt); }
+  .kinds table { width: 100%; border-collapse: collapse; margin-top: 44px; }
+  .kinds th, .kinds td { text-align: left; vertical-align: top; padding: 22px 24px 22px 0; border-top: 1px solid #D3D9DF; }
+  .kinds thead th { border-top: 0; padding-top: 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+  .kinds tbody th { font-family: var(--slab); font-weight: 500; font-size: 21px; line-height: 1.3; width: 30%; }
+  .kinds td { color: var(--ink-soft); }
+
+  .steps { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+  .steps ol { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 30px 62px; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 38px; height: 38px; background: var(--blue-deep); color: #fff; font-family: var(--slab); display: grid; place-items: center; }
+  .steps li h3 { font-size: 22px; margin-bottom: 6px; }
+  .steps li p { color: var(--ink-soft); }
+  .talk { background: var(--paper-alt); padding: 28px; margin-top: 36px; }
+  .talk p { margin-bottom: 14px; }
+  .talk p:last-child { margin-bottom: 0; }
+  .talk .cap { font-size: 14px; color: var(--muted); }
+
+  .does { background: var(--paper); padding-top: 0; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 44px; margin-top: 56px; }
+  .grid h3 { font-size: 23px; padding-top: 18px; border-top: 3px solid var(--blue); }
+  .grid > div:nth-child(3n+2) h3 { border-color: var(--orange); }
+  .grid > div:nth-child(3n) h3 { border-color: var(--yellow); }
+  .grid .tag { color: var(--ink-soft); margin: 6px 0 14px; }
+  .grid ul { margin: 0; padding: 0 0 0 20px; }
+  .grid li { margin-bottom: 6px; }
+  .grid .full .btn { margin-top: 6px; }
+
+  .check { background: var(--night); color: #fff; }
+  .check .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: center; }
+  .check .lead { color: rgba(255,255,255,.82); }
+  .sheet { background: #fff; color: var(--ink); padding: 26px; }
+  .sheet .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; margin-bottom: 8px; }
+  .sheet .top b { font-family: var(--slab); font-weight: 500; font-size: 21px; }
+  .sheet dl { margin: 0; }
+  .sheet dl div { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .sheet dt { font-weight: 600; color: #B83200; }
+  .sheet .look dt { color: var(--blue-deep); }
+  .sheet dd { margin: 0; }
+
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-family: var(--slab); font-size: 21px; padding: 22px 40px 22px 0; position: relative; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 18px; font-size: 26px; color: var(--blue-deep); }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq details p { color: var(--ink-soft); max-width: 70ch; padding-bottom: 24px; }
+  .faq .list { margin-top: 44px; }
+
+  .ask { background: var(--paper-alt); }
+  .ask .btn { margin-top: 32px; }
+
+  footer.site { padding: 44px 0; font-size: 14px; color: var(--muted); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  footer.site img { height: 34px; width: auto; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (max-width: 960px) {
+    section { padding: 78px 0; }
+    .hero { padding: 68px 0 76px; }
+    .hero .wrap, .own .wrap, .why .wrap, .steps, .check .wrap { grid-template-columns: 1fr; gap: 44px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .grid > div h3, .grid > div:nth-child(3n) h3, .grid > div:nth-child(3n+2) h3 { border-color: var(--blue); }
+  }
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    header.site .wrap { height: 70px; }
+    header.site .logo img { height: 36px; }
+    .menu-btn { display: block; }
+    nav.main { display: none; position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0; background: #fff; padding: 8px 20px 20px; box-shadow: 0 10px 20px rgba(0,0,0,.08); }
+    nav.main.open { display: flex; }
+    nav.main a, nav.main a.cta { padding: 14px 0; width: 100%; border: 0; border-bottom: 1px solid var(--line); }
+    .grid { grid-template-columns: 1fr; gap: 36px; }
+    .kinds thead { display: none; }
+    .kinds tr { display: block; border-top: 1px solid #D3D9DF; padding: 18px 0; }
+    .kinds tbody th, .kinds td { display: block; width: auto; border: 0; padding: 0 0 8px; }
+    .page, .sheet { padding-left: 20px; padding-right: 20px; }
+  }
+.ask .or{margin-top:18px;font-size:16px}.ask .or a{color:inherit;text-decoration:underline}
+.back{background:var(--night);color:#fff;padding:72px 0}.back .wrap{display:grid;grid-template-columns:5fr 7fr;gap:24px 80px;align-items:center}.back p{font-size:20px;color:rgba(255,255,255,.86)}.back a{color:#fff;text-decoration:underline;text-underline-offset:3px}@media (max-width:960px){.back .wrap{grid-template-columns:1fr}}
+footer.site a.t{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.terms{padding:80px 0 100px}.terms .in{max-width:760px}.terms h1{font-size:clamp(36px,4.4vw,54px)}.terms h2{font-size:26px;margin:46px 0 12px}.terms ul{margin:0;padding-left:22px}.terms li{margin-bottom:9px;color:var(--ink-soft)}.terms .big{font-family:var(--slab);font-size:21px;line-height:1.4;margin-bottom:16px}.terms .big b{font-weight:500}.terms li b{color:var(--ink)}.terms .in a{text-decoration:underline;text-underline-offset:3px}.terms .date{margin-top:14px;font-size:16px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Wild Thomas Group home"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">MENU</button>
+    <nav class="main" id="nav">
+      <a href="./#setup">How setup works</a>
+      <a href="./#does">What it does</a>
+      <a href="WTG-Plugin-for-Consultants.pdf">PDF</a>
+      <a href="./#questions">Questions</a>
+      <a href="../">WTG home</a>
+      <a class="cta" href="./#ask">Be a beta tester</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="terms">
+  <div class="wrap"><div class="in">
+    <h1>Terms and refunds</h1>
+    <p class="lead">These are the terms for WTG Plugin for Consultants, in plain words.  They start when the plugin goes on sale.  Until then it's a free beta test, and testers sign a one-page agreement instead.</p>
+    <p class="date">December 30, 2026</p>
+<h2 id="your-money-back">Your money back</h2>
+<p class="big"><b>Try it for 90 days.  If you don’t love it, we give back every dollar you’ve paid us.  No questions asked.</b></p>
+<ul>
+<li>That’s the setup fee, every monthly payment and the tax on both.  The 90 days start on the day of your first payment.</li>
+<li>To ask, email <a href="mailto:feedback@wtgengineers.com?subject=Refund">feedback@wtgengineers.com</a> with “Refund” in the subject and your firm’s name.  We send the money within five business days, the same way you paid.</li>
+<li>After 90 days you can still stop at any time, and we give back the month you’re in.</li>
+<li>Your Claude plan is bought from Anthropic, so that part isn’t ours to give back.</li>
+</ul>
+<h2 id="who-this-is-between">Who this is between</h2>
+<ul>
+<li>These terms are between Wild Thomas Group Inc. of Clarksburg, Ontario (“we”) and the firm that buys the plugin (“you”).</li>
+<li>The plugin is for businesses, not for home use.  One plan covers one firm and the people who work there.</li>
+<li>We sell in Canada, outside Quebec for now, and in the United States.</li>
+</ul>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>A set of written instructions, small programs and safety locks that you add to your own Claude.</li>
+<li>While you’re on the monthly plan:  new versions, new skills to pick from and three tips a month.</li>
+<li>Help from an AI agent, inside Claude and by email.  There’s no phone line.  A person reads anything about refunds, privacy, a complaint or a legal matter.</li>
+</ul>
+<h2 id="claude-is-separate">Claude is separate</h2>
+<ul>
+<li>You need your own paid Claude plan.  You buy it from Anthropic and accept Anthropic’s terms.</li>
+<li>We aren’t Anthropic, and Anthropic didn’t make the plugin and doesn’t stand behind it.  If Claude is down, slow or changed, we can’t fix that.</li>
+</ul>
+<h2 id="it-prepares-and-a-licensed-person-decides">It prepares, and a licensed person decides</h2>
+<ul>
+<li>Claude makes mistakes.  It can misread a drawing, miss something, or sound sure and be wrong.</li>
+<li>If you use the plugin for design, a licensed person at your firm is in charge of that work and checks every number before anyone relies on it.</li>
+<li>The plugin doesn’t approve or certify anything, and doesn’t promise that work meets a code or is safe.</li>
+<li>You check everything before it’s used, sent, signed or sealed.  You’re responsible for your work, your clients, your permits and your deadlines, the same as if the plugin didn’t exist.</li>
+<li>Use your own legal copies of codes and standards.</li>
+<li>Don’t use it to decide what to do in an emergency, or for nuclear, aviation, medical device, elevator, mine, explosives or dam work.</li>
+</ul>
+<h2 id="we-aren-t-your-engineer">We aren’t your engineer</h2>
+<ul>
+<li>We don’t give you engineering, architectural, code, legal, tax or safety advice, and we don’t see or check your work.</li>
+<li>The plugin was made by William Thomas, an engineer.  Nobody becomes a client of his, or of Wild Thomas Group Inc., by using it.</li>
+</ul>
+<h2 id="the-locks">The locks</h2>
+<ul>
+<li>The plugin arrives with sending, sharing, deleting and paying locked.  You can change any of these.  If you do, that’s your choice, and what happens because of it is your responsibility.</li>
+<li>The locks are a help, not a guarantee.  Keep a backup of your files somewhere Claude can’t reach.</li>
+</ul>
+<h2 id="your-files-and-your-privacy">Your files and your privacy</h2>
+<ul>
+<li>Your files, rules and notes are always yours, and we can’t see them.  What Claude reads is processed on Anthropic’s computers, under the terms of your Claude plan.</li>
+<li>Only let Claude read files you’re allowed to share with it.</li>
+<li>We keep your name, firm, email address, what you’ve bought and what you write to us, so we can answer you and send you the plugin.  We don’t sell it.  Only the services that carry our email and payments see it.</li>
+<li>Ask, and we’ll show you what we have, correct it or delete it, except what tax law says we have to keep.  William Thomas is in charge of privacy.</li>
+</ul>
+<h2 id="price-and-stopping">Price and stopping</h2>
+<ul>
+<li>You see the price, the currency and the tax before you pay.</li>
+<li>The monthly plan renews by itself every month until you stop.  One email stops it.</li>
+<li>We tell you at least 60 days before your price changes.</li>
+<li>When you stop, take the plugin out of Claude.  Your files, rules and notes stay yours.</li>
+</ul>
+<h2 id="what-you-may-do-with-it">What you may do with it</h2>
+<ul>
+<li>Use it in your own firm and change it to suit you.  Don’t sell it, publish it or pass it to another firm.</li>
+<li>If you send us an idea, we can use it in the plugin for free.  We won’t name you without asking.</li>
+</ul>
+<h2 id="what-we-promise-and-what-we-don-t">What we promise, and what we don’t</h2>
+<ul>
+<li>We test each version before we send it.  If we find a fault that could affect your results, we email every firm that has that version as soon as we can.</li>
+<li>Apart from that and your money back, <b>the plugin comes as is and as available, with no other promises or warranties, written or implied</b>, including that it’s free of mistakes, suits a particular purpose or saves you time or money.</li>
+</ul>
+<h2 id="the-most-we-could-owe">The most we could owe</h2>
+<ul>
+<li>For anything to do with the plugin, whatever the reason, the most we owe you is <b>what you paid us in the 12 months before the problem, or $500 if that’s more</b>.</li>
+<li>We don’t owe for lost profit, lost work, delay, redesign, rebuilding, fines, lost files or a claim that someone else makes against you.</li>
+<li>This covers Wild Thomas Group Inc. and everyone who works for it or made the plugin, William Thomas personally included.  It covers our own mistakes and carelessness too.</li>
+<li>If someone makes a claim against us because of your work, or because you used the plugin against these terms, you cover what it costs us, unless the problem was our fault.</li>
+<li>Some places don’t allow every limit.  There, the limit goes as far as the law allows.  Nothing here takes away a right that the law says can’t be taken away.</li>
+</ul>
+<h2 id="the-rest">The rest</h2>
+<ul>
+<li>We’ll email you at least 30 days before these terms change in a way that matters.  You can stop before that.</li>
+<li>If there’s a problem, write to us first, and we’ll both try to settle it for 30 days.  After that, the law of Ontario applies and the courts of Ontario decide.</li>
+<li>These terms and your order are the whole deal.  If one part can’t be enforced, the rest still stands.</li>
+</ul>
+  </div></div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="../"><img class="wtg-rot" src="../wtg-logo.png" alt="WTG home"></a>
+    <span>Claude is made by Anthropic.  Wild Thomas Group Inc. isn't affiliated with or endorsed by Anthropic.</span>
+    <a class="t" href="./">WTG Plugin for Consultants</a>
+    <span>&copy; 2027 Wild Thomas Group Inc.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var order = ['1', '2', '4', '11', '9'], d = new Date();
+    var i = ((d.getFullYear() - 2026) * 12 + d.getMonth() - 11) % order.length;
+    if (i < 0) i += order.length;
+    document.querySelectorAll('img.wtg-rot').forEach(function (img) {
+      var plain = img.src;
+      img.onerror = function () { img.onerror = null; img.src = plain; };
+      img.src = '../logos/wtg-logo-' + order[i] + '-colour.png';
+    });
+  })();
+  (function () {
+    var btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+    function shut() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function () { btn.setAttribute('aria-expanded', nav.classList.toggle('open') ? 'true' : 'false'); });
+    nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
+  })();
+</script>
+</body>
+</html>
